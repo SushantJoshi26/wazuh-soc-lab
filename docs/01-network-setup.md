@@ -36,10 +36,6 @@ Network: VirtualBox host-only, `192.168.56.0/24`, no default gateway, VirtualBox
 ![Ping tests](../images/02-ping-matrix.png)
 ![ARP table on Kali](../images/02-arp-table.png)
 
-## Problems and fixes
-- **Kali had no profile for its NAT interface.** `nmcli con show` listed only the host-only connection, so the NAT interface (`eth0`) had no address. I created a connection profile for it.
-- **Kali's host-only interface got a DHCP address first.** It received `192.168.56.102` from VirtualBox's DHCP server before the static address was set. I set the static address and disabled the DHCP server on the host-only network.
-- **Windows blocks ping by default.** The first attempt with `netsh` failed with an "essential parameter" error, so I created the firewall rule with PowerShell instead.
 
 ## Result
 All three machines can reach each other over the host-only network.
