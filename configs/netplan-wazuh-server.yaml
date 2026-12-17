@@ -1,0 +1,10 @@
+# Wazuh server (Ubuntu): /etc/netplan/<file>.yaml
+# First interface: NAT (DHCP, package installs). Second interface: host-only lab network, static address.
+# Interface names can differ; check them with: ip -br a
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+    enp0s8:
+      addresses: [192.168.56.10/24]

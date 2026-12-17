@@ -1,0 +1,7 @@
+<!-- Added to the Wazuh agent configuration on win11-victim:
+     C:\Program Files (x86)\ossec-agent\ossec.conf
+     Place it before the closing </ossec_config> tag, then run: Restart-Service -Name wazuh -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
