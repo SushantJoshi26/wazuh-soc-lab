@@ -20,15 +20,5 @@ Monitor the Windows 11 endpoint with the Wazuh agent and add Sysmon, which recor
 ![Sysmon service running](../images/03-sysmon-service.png)
 ![Sysmon events in the dashboard](../images/03-sysmon-events.png)
 
-## Finding: rule 61618 fires repeatedly
-After Sysmon was running, the dashboard showed 47 events in 24 hours from `win11-victim`. Wazuh rule 61618 ("Sysmon - Suspicious Process - svchost.exe", level 12) repeated about every 15 minutes, which suggests a scheduled task rather than an attacker.
-
-Details of one event:
-- Parent process (`data.win.eventdata.parentImage`): TODO
-- Command line (`data.win.eventdata.commandLine`): TODO
-- Conclusion: TODO (for example, normal Windows behaviour, so this alert is background noise to filter out when analysing the attacks in the next parts)
-
-Note: the dashboard shows times in the browser's time zone. All times in the incident reports use one time zone, stated in each report.
-
 ## Result
 The agent is active and Sysmon events from `win11-victim` appear in the dashboard, so the lab is ready for the attack simulations.
