@@ -27,7 +27,7 @@ Getting here wasn't a single clean run. Three separate issues showed up, each wo
 3. **Hydra's RDP module is explicitly marked experimental** in its own output, and is noticeably less stable than its SSH or FTP modules. Worth keeping in mind if reusing this attack against a different target.
 
 ## Evidence
-- `images/04-testuser-setup.png` — account created, added to Remote Desktop Users, firewall rules enabled
+- ![account created, added to Remote Desktop Users, firewall rules enabled] (../images/04-testuser-setup.png)
 - `images/04-hydra-success.png` — Hydra finding the password
 - `images/04-eventid-4625.png` / `images/04-eventid-4624.png` — the failed and successful logons in Windows Event Viewer, filtered by `TargetUserName: testuser`
 
