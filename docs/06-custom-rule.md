@@ -32,8 +32,8 @@ Three wrong turns, in order, each one actually informative:
 4. **Realized `<id>` doesn't mean what I thought.** It matches a decoded `id` field inside the log data (a program-specific identifier), not "this event also matched rule number X." The correct tag for that is `<if_sid>`, which checks the current event against another rule's own conditions directly. Swapping to `<if_sid>92657</if_sid>` fixed it.
 
 ## Evidence
-- `images/06-local-rules-xml.png` — the final rule file
-- `images/06-custom-rule-fired.png` — rule 100100 firing on the actual attack, correctly tagged to the 4624 event, `192.168.56.30`, `testuser`
+![Final rule file](../images/06-local-rules-xml.png)
+![rule 100100 firing on the actual attack, correctly tagged to the 4624 event, `192.168.56.30`, `testuser`](../images/06-custom-rule-fired.png)
 
 ## Result
 Re-ran the attack (failure burst, then a genuine successful login) and rule 100100 fired exactly once per successful brute-force, on the right event, with no false positives on the failed attempts themselves.
