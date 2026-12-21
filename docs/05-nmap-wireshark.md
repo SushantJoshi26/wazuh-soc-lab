@@ -17,15 +17,18 @@ nmap -sS -sV -T4 192.168.56.20
 
 Result: `3389/tcp open ms-wbt-server (Microsoft Terminal Services)`, all other 999 ports filtered — consistent with Part 4, where RDP was the attack target.
 
-**EVIDENCE:** `05-nmap-scan.png`
+**EVIDENCE:**
+![Nmap scan showing RDP (3389) open](../images/05-nmap-scan.png)
 
 **3. Inspect the capture in Wireshark**, filtered on `ip.addr == 192.168.56.20`. The signature is obvious once you see it: one SYN per destination port, each met by either a RST (closed/filtered) or a SYN-ACK (open, like 3389) — a real connection does a full handshake and exchanges data, a scan just knocks on every door and moves on.
 
-**EVIDENCE:** `05-wireshark-capture.png`
+**EVIDENCE:**
+![Wireshark showing the SYN scan pattern](../images/05-wireshark-capture.png)
 
 **4. Check Wazuh** for the same time window on the Windows agent. Result: no alert tied to the scan itself — the events present in that window are unrelated Windows background noise (service/registry changes), not anything triggered by the port probes.
 
-**EVIDENCE:** `05-wazuh-no-alert.png`
+**EVIDENCE:**
+![Wazuh events for the scan window — no scan-related alert](../images/05-wazuh-no-alert.png)
 
 ## Finding
 Wazuh here is a **host-based** agent — it only sees what Windows itself logs (logons, process creation, etc. via the event log and Sysmon). A SYN scan never completes a TCP handshake and triggers no Windows security event, so it's invisible to this setup entirely. Detecting a port scan would need a **network-based** sensor — Suricata or Zeek watching the wire, or at minimum Windows Firewall connection logging forwarded into Wazuh.
