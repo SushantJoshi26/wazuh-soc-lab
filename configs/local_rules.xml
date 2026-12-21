@@ -1,0 +1,46 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
+
+<!-- Custom rule: detects a successful Windows logon immediately following
+     a "Multiple Windows Logon Failures" alert (rule 60204) from the same
+     source IP -- the signature of a successful brute-force attack.
+
+     Built on top of two stock Wazuh rules:
+       60204 - "Multiple Windows Logon Failures" (fires on a burst of 4625s
+               from one source IP)
+       92657 - "Successful Remote Logon Detected" (fires on a 4624 NTLM
+               remote logon)
+
+     if_matched_sid checks whether 60204 recently fired.
+     if_sid checks that the CURRENT event independently matches 92657.
+     same_field ties both to the same source IP, so an unrelated success
+     elsewhere doesn't trigger a false positive. -->
+<group name="local,windows,">
+  <rule id="100100" level="12">
+    <if_matched_sid>60204</if_matched_sid>
+    <if_sid>92657</if_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Successful Windows logon following multiple logon failures from the same source IP (possible successful brute force)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_success,attack,</group>
+  </rule>
+</group>
