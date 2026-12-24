@@ -29,7 +29,6 @@ Three additions on top of the detection work in Parts 4–7: making Wazuh actual
 **Finding:** `route-null` blocks traffic the *victim* machine tries to send out — it's designed for stopping a compromised host from phoning home to a C2 server. It isn't built to stop an *inbound* connection like an attacker RDP'ing in, since the attacker initiates the session and the block doesn't intercept incoming connection acceptance. Confirmed with both a positive test (ping, blocked) and a negative one (RDP, not blocked) rather than relying on one result.
 
 **EVIDENCE:**
-![Active response configuration added to ossec.conf (route-null)](../images/08-route-null-config.png)
 ![active-responses.log showing route-null firing](../images/08-route-null-log.png)
 ![route print showing the null route entry](../images/08-route-print.png)
 ![Ping failing — confirms the route is blocking outbound traffic](../images/08-route-null-ping-blocked.png)
