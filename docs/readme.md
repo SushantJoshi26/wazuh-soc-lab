@@ -6,4 +6,5 @@
 - [Part 5 — Nmap Recon + Wireshark Capture](../docs/05-nmap-wireshark.md)
 - [Part 6 — Custom Correlation Rule](../docs/06-custom-rule.md)
 - [Part 7 — Incident Report](../reports/07-incident-report.md)
--  [Part 8 — Hardening and analysis](../docs/08-hardening-and-analysis.md)
+- [Part 8 — Hardening and analysis](../docs/08-hardening-and-analysis.md)
+- [Part 89— Privilege Escalation rule](../docs/09-privilege-escalation-rule.md)
