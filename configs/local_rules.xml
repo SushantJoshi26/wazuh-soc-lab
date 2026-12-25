@@ -43,4 +43,14 @@
     </mitre>
     <group>authentication_success,attack,</group>
   </rule>
+
+ <rule id="100101" level="13">
+    <if_matched_sid>60109</if_matched_sid>
+    <if_sid>60144</if_sid>
+    <description>An account was created and was added to Administrators group</description>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+    <group>account_changed,privilege_escalation,attack,</group>
+  </rule>
 </group>
