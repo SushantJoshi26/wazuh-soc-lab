@@ -41,9 +41,11 @@ Tried to tie the two events together with `<same_field>` on the account's SID, t
 The correct fix would be a custom decoder that re-extracts `memberSid` under a new, non-colliding field name, so `same_field` has something it can actually compare. Decided not to build that for this rule: the current version already fires correctly and for the right reason, and the gap (it doesn't prove the *same* account triggered both events, just that both things happened close together) is small and clearly documented rather than silently present. Noted here as a known next step rather than treated as finished-and-perfect.
 
 ## Evidence
-![Finding the stock rule definitions via grep](../images/09-rule-grep-discovery.png)
+![Finding the stock rule definitions via grep](../images/09-rule-grep-discovery_1.png)
+![Finding the stock rule definitions via grep](../images/09-rule-grep-discovery_2.png)
 ![Rule 100101 firing on the real test](../images/09-rule-fired.png)
-![Raw event data confirming the SID match across 4720 and 4732](../images/09-sid-match-confirmed.png)
+![Raw event data confirming the SID match across 4720 and 4732](../images/09-sid-match-confirmed_1.png)
+![Raw event data confirming the SID match across 4720 and 4732](../images/09-sid-match-confirmed_2.png)
 
 ## Result
 Rule `100101` fires correctly when a new local account is created and then added to the Administrators group, tagged to MITRE T1136. Built independently this time, with the stock-rule lookup, field verification, and severity/grouping decisions all made and corrected without being handed the answer - the actual process a junior analyst would go through writing a new detection on the job.
